@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0752B9">
+<title>Coordenadas 2027 — Presencia Viva</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+:root{--blue:#0752B9;--blue2:#063b86;--lime:#B5E83D;--paper:#EDE9DC;--ink:#102C50;--white:#fff;--muted:#a9c5e8;--line:rgba(255,255,255,.2);--display:"TT Neoris Trial Black Italic","TT Neoris Trial","Arial Black","Montserrat",sans-serif;--body:"Montserrat",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--blue);color:var(--white);font-family:var(--body);-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.grain{pointer-events:none;position:fixed;inset:0;z-index:8;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.topline{height:1px;background:rgba(255,255,255,.28);margin:0 22px}.shell{max-width:760px;margin:auto;padding:0 20px 110px}.masthead{display:flex;justify-content:space-between;align-items:center;padding:24px 0 14px;font-weight:900;font-size:11px;letter-spacing:.04em}.brand{font-family:var(--display);font-weight:1000;font-style:italic;line-height:.78;font-size:19px;letter-spacing:-1.7px;text-align:right}.brand small{font:italic 10px var(--body);letter-spacing:0}
+.hero{min-height:440px;position:relative;overflow:hidden;padding:48px 0 28px;display:flex;flex-direction:column;justify-content:space-between}.hero:before{content:"";position:absolute;width:370px;height:190px;border:7px solid var(--lime);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;right:-155px;top:18px;transform:rotate(-23deg);animation:orbit 12s linear infinite}.hero:after{content:"✦";position:absolute;color:var(--lime);font-size:54px;right:13px;top:70px;animation:twinkle 3s ease-in-out infinite}.eyebrow{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--lime);position:relative;z-index:1}.hero h1{font-family:var(--display);font-weight:1000;font-style:italic;letter-spacing:-.085em;line-height:.88;font-size:clamp(40px,11.8vw,92px);margin:34px 0 0;max-width:100%;position:relative;z-index:1;text-transform:uppercase;animation:rise .8s both}.hero h1 span{display:block}.hero h1 span:last-child{color:var(--paper)}.hero-foot{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:1;margin-top:50px}.hero-foot p{font-size:11px;line-height:1.6;margin:0;color:#d9e8fa;max-width:230px}.hero-foot strong{display:block;color:var(--lime);font-size:12px}.orbit-line{height:1px;background:rgba(255,255,255,.25);position:absolute;left:0;right:0;top:46%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 16px}.kicker{font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--lime)}h2{font-family:var(--display);font-style:italic;font-size:clamp(36px,10vw,60px);line-height:.85;letter-spacing:-.07em;margin:8px 0 0;text-transform:uppercase}.year-stamp{font-size:11px;font-weight:800;border:1px solid rgba(255,255,255,.45);padding:8px 10px;border-radius:99px}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.month{border:1px solid rgba(255,255,255,.28);background:transparent;color:white;text-align:left;padding:13px 12px 12px;min-height:78px;position:relative;overflow:hidden;transition:background .25s,transform .25s,border-color .25s}.month:after{content:"";position:absolute;width:40px;height:40px;border:1px solid rgba(255,255,255,.3);border-radius:50%;right:-17px;bottom:-20px}.month b{display:block;font-size:14px;font-weight:900}.month small{font-size:9px;opacity:.7}.month.active{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:translateY(-2px)}.month.active:after{border-color:rgba(16,44,80,.3)}.month .dot{display:inline-block;width:5px;height:5px;background:var(--lime);border-radius:50%;margin-left:5px;vertical-align:middle}.month.active .dot{background:var(--blue)}
+.paper-section{background:var(--paper);color:var(--ink);margin:38px -20px 0;padding:30px 20px 32px;position:relative;overflow:hidden}.paper-section:after{content:"";position:absolute;width:240px;height:240px;border:2px solid rgba(7,82,185,.16);border-radius:50%;right:-135px;top:-100px}.paper-section .kicker{color:var(--blue)}.month-title-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.month-title-row h2{font-size:clamp(42px,12vw,66px);color:var(--blue)}.month-nav{display:flex;gap:6px}.round{width:42px;height:42px;min-width:42px;border:1px solid rgba(7,82,185,.35);background:rgba(7,82,185,.06);color:var(--blue);font-size:21px;border-radius:50%;display:grid;place-items:center;touch-action:manipulation;position:relative;z-index:2}.round:active{background:var(--blue);color:white;transform:scale(.94)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.weekday{text-align:center;font-size:9px;font-weight:900;color:#68809c;padding:7px 0}.day{aspect-ratio:1;border:0;background:rgba(7,82,185,.06);color:var(--ink);font-size:12px;font-weight:700;position:relative;border-radius:2px;transition:background .2s,transform .2s}.day.empty{background:transparent;pointer-events:none}.day.has-event{background:var(--lime);color:var(--ink);font-weight:900;box-shadow:inset 0 0 0 1px rgba(16,44,80,.12)}.day.is-fasting{background:#79D7F2;color:#073B63;box-shadow:inset 0 0 0 1px rgba(7,59,99,.12)}.day.has-event:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--blue);bottom:5px;left:calc(50% - 3px)}.day.selected{background:var(--blue);color:white;transform:scale(.94);box-shadow:0 0 0 2px var(--lime)}.day.selected:after{background:var(--lime)}.day.selected.has-event,.day.selected.is-fasting{background:var(--blue);color:#fff}.day.today-outline{box-shadow:inset 0 0 0 1px var(--blue)}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 2px;font-size:9px;font-weight:800;color:#617994}.legend-item{display:flex;align-items:center;gap:6px}.legend-swatch{width:10px;height:10px;border-radius:50%;display:inline-block}.legend-swatch.event{background:var(--lime);border:1px solid rgba(16,44,80,.2)}.legend-swatch.fasting{background:#79D7F2}.legend-swatch.selected{background:var(--blue)}.agenda-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.agenda-head h3{font-family:var(--display);font-size:25px;font-style:italic;text-transform:uppercase;letter-spacing:-.06em;margin:0}.count{font-size:10px;font-weight:800;color:#657d97}.event-list{display:grid;gap:9px}.event{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:14px 13px;background:white;border-left:4px solid var(--blue);box-shadow:0 5px 18px rgba(16,44,80,.05);animation:rise .35s both}.event.special{border-left-color:var(--lime);background:var(--blue);color:white}.event.fasting{border-left-color:#35BDEB;background:#E4F8FF;color:#073B63}.event.fasting .event-date{color:#0878A8}.event.fasting p{color:#416B80}.event-date{font-size:22px;font-weight:900;line-height:1;color:var(--blue)}.event.special .event-date{color:var(--lime)}.event-date small{display:block;font-size:8px;letter-spacing:.08em;margin-top:5px}.event h4{font-size:13px;line-height:1.25;margin:0 0 5px;font-weight:900}.event p{font-size:10px;line-height:1.5;margin:0;color:#6c8199}.event.special p{color:#d8e6f6}.tag{display:inline-block;margin-top:7px;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--lime);padding:4px 6px}.empty-state{padding:20px;border:1px dashed rgba(7,82,185,.3);font-size:11px;color:#647b95}
+
+.footer{margin-top:44px;border-top:1px solid var(--line);padding:20px 0 0;display:flex;justify-content:space-between;align-items:center}.footer strong{font-family:var(--display);font-style:italic;font-size:17px;line-height:.8}.footer small{font-size:8px;color:#c7dcf4;letter-spacing:.1em}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:rgba(6,59,134,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.2);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}.bottom-nav button{border:0;background:transparent;color:#c8dcf3;padding:9px 15px;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:30px}.bottom-nav button.active{background:var(--lime);color:var(--ink)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translate(-50%,15px);opacity:0;background:var(--ink);color:white;padding:10px 15px;font-size:10px;z-index:20;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.opening{position:fixed;inset:0;z-index:50;background:var(--blue);display:flex;flex-direction:column;justify-content:space-between;padding:28px 24px max(28px,env(safe-area-inset-bottom));overflow:hidden;transition:opacity .7s ease,visibility .7s ease}.opening.dismissed{opacity:0;visibility:hidden;pointer-events:none}.opening:before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.22);pointer-events:none}.opening-top,.opening-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:900;letter-spacing:.08em}.opening-top span{font-size:9px;color:#d8e6f6}.opening-title{position:relative;z-index:2;width:100%;max-width:100%;font-family:var(--display);font-size:clamp(38px,11.5vw,92px);font-style:italic;font-weight:1000;line-height:.9;letter-spacing:-.075em;overflow-wrap:normal;animation:openingRise 1s both}.opening-title span{display:block;max-width:100%;white-space:nowrap}.opening-title span:last-child{color:var(--paper)}.opening-bottom{align-items:end;gap:12px;color:var(--lime);font-size:9px}.opening-bottom button{border:0;background:var(--lime);color:var(--ink);font-size:10px;font-weight:900;padding:13px 14px}.opening-orbit{position:absolute;width:125%;height:38%;left:-12%;top:30%;border:7px solid var(--lime);border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(-19deg);animation:openingOrbit 2.5s cubic-bezier(.2,.7,.2,1) both}.opening-star{position:absolute;z-index:1;color:var(--lime);font-size:clamp(46px,12vw,82px);right:10%;top:23%;animation:starIn 1.3s .45s both}.next-up{margin:6px 0 34px;padding:17px;background:var(--lime);color:var(--ink);position:relative;overflow:hidden}.next-up:after{content:"✦";position:absolute;right:-7px;top:-22px;font-size:100px;color:rgba(7,82,185,.10);pointer-events:none}.next-label{font-size:9px;font-weight:900;letter-spacing:.13em;display:flex;align-items:center;gap:8px}.pulse{width:7px;height:7px;background:var(--blue);border-radius:50%;box-shadow:0 0 0 5px rgba(7,82,185,.13)}.next-content{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px 12px;align-items:center;margin:16px 0 13px;position:relative;z-index:1}.next-date{grid-row:1 / span 2}.next-weekday{grid-column:2;grid-row:1;border:0;padding:0;max-width:none}.next-info{grid-column:2;grid-row:2;min-width:0}.next-info h3{overflow-wrap:anywhere}.next-weekday{font-size:10px;font-weight:900;letter-spacing:.06em;color:var(--blue);align-self:center;min-width:0;max-width:66px;line-height:1.2;border-left:1px solid rgba(7,82,185,.3);padding-left:9px}.next-date{font-size:37px;line-height:.85;font-weight:900;letter-spacing:-.07em}.next-date small{display:block;font-size:9px;letter-spacing:.1em;margin-top:7px}.next-status{font-size:8px;font-weight:900;letter-spacing:.12em;color:#31567e;margin-bottom:5px}.next-info h3{font-family:var(--display);font-style:italic;font-size:clamp(18px,5vw,25px);line-height:.95;letter-spacing:-.05em;margin:0 0 5px;text-transform:uppercase}.next-info p{font-size:10px;margin:0;color:#31567e;line-height:1.4}.next-action{position:relative;z-index:1;border:0;background:var(--blue);color:white;padding:11px 13px;width:100%;display:flex;justify-content:space-between;font-size:9px;font-weight:900;letter-spacing:.08em}.next-action span{color:var(--lime);font-size:15px;line-height:9px}
+@keyframes openingOrbit{from{opacity:0;transform:rotate(-35deg) scale(.75)}to{opacity:1;transform:rotate(-19deg) scale(1)}}@keyframes starIn{from{opacity:0;transform:scale(.2) rotate(-80deg)}to{opacity:1;transform:scale(1) rotate(0)}}@keyframes openingRise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes orbit{to{transform:rotate(337deg)}}@keyframes twinkle{50%{transform:scale(.8) rotate(25deg);opacity:.7}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:380px){.opening{padding-left:20px;padding-right:20px}.opening-title{font-size:clamp(36px,10.5vw,44px);letter-spacing:-.07em}.hero h1{font-size:clamp(38px,10.5vw,44px)}.next-up{padding:14px}.month-grid{gap:6px}.month{padding:11px 9px;min-height:70px}.month b{font-size:12px}.footer{gap:10px}.footer small{text-align:right;max-width:125px}}
+@media(min-width:650px){.shell{padding-left:34px;padding-right:34px}.paper-section{margin-left:-34px;margin-right:-34px;padding-left:34px;padding-right:34px}.hero{min-height:530px}.month-grid{grid-template-columns:repeat(4,1fr)}.calendar{gap:7px}.day{font-size:14px}.event{grid-template-columns:58px 1fr;padding:17px}.event h4{font-size:14px}.event p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* V06 */
+.day,.day:not(.empty){background:#063b86;color:#EDE9DC;box-shadow:none;min-width:0;padding:0}
+.day.empty{background:transparent}
+.day.has-event{background:var(--lime);color:var(--ink)}
+.day.is-fasting{background:#79D7F2;color:#073B63}
+.day.has-event:after{display:none}
+.day.has-extra:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--lime);border:1.5px solid #073B63;bottom:3px;left:calc(50% - 5px)}
+.day.today{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.day.selected,.day.selected.has-event,.day.selected.is-fasting{transform:scale(.92);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--blue)}
+.day.selected.has-event{background:var(--lime);color:var(--ink)}.day.selected.is-fasting{background:#79D7F2;color:#073B63}
+.day:not(.selected):not(.has-event):not(.is-fasting):not(.empty){background:#063b86;color:#EDE9DC}
+.legend-swatch.none{background:#063b86}
+.event ul{list-style:none;margin:0;padding:0;min-width:0}.event li+li{border-top:1px solid rgba(16,44,80,.14);margin-top:11px;padding-top:11px}
+.event h4{overflow-wrap:anywhere}.event p{color:#4d6580}
+#agenda,#meses,#inicio{scroll-margin-top:12px}
+.legend-swatch.event{display:inline-block;width:10px;height:10px;padding:0;border:0;box-shadow:none;animation:none}
+@media(max-width:380px){.section-head h2{font-size:31px}.month-title-row h2{font-size:40px;min-width:0}}
+/* V07: gris = sin actividades, azul marino = día en revisión */
+.day:not(.selected):not(.has-event):not(.is-fasting):not(.empty){background:#C6C8CB;color:#4A5361}
+.legend-swatch.none{background:#C6C8CB}
+.legend-swatch.selected{display:inline-block;background:#063b86}
+.day.selected,.day.selected.has-event,.day.selected.is-fasting{background:#063b86;color:#fff}
+</style>
+</head>
+<body>
+<div class="opening" id="opening" aria-label="Fe que trasciende">
+  <div class="opening-orbit"></div><div class="opening-star">✦</div>
+  <div class="opening-top">PRESENCIA VIVA <span>COORDENADAS 2027</span></div>
+  <div class="opening-title"><span>FE QUE</span><span>TRASCIENDE</span></div>
+  <div class="opening-bottom"><span>UN AÑO PARA AVANZAR JUNTOS</span><button id="enterCalendar">EXPLORAR CALENDARIO ↗</button></div>
+</div>
+<div class="grain"></div><div class="topline"></div>
+<main class="shell">
+<header class="masthead"><span>PRESENCIA VIVA</span><div class="brand">COORDE<br>NADAS <small>2027</small></div></header>
+<section class="hero" id="inicio">
+<div class="orbit-line"></div><div class="eyebrow">AGENDA ANUAL / 01—12</div>
+<h1><span>FE QUE</span><span>TRASCIENDE</span></h1>
+<div class="hero-foot"><p><strong>UN AÑO PARA AVANZAR JUNTOS.</strong>Explora las actividades, encuentros y momentos que compartiremos como familia.</p><div class="eyebrow">DESLIZA ↓</div></div>
+</section>
+<section class="next-up" id="nextUp" aria-live="polite">
+  <div class="next-label"><span class="pulse"></span> TU PRÓXIMA COORDENADA</div>
+  <div class="next-content"><div class="next-date" id="nextDate">03 <small>ENE</small></div><div class="next-weekday" id="nextWeekday">DOMINGO</div><div class="next-info"><div class="next-status" id="nextStatus">PRÓXIMA ACTIVIDAD</div><h3 id="nextName">COORDENADAS 2027: FE QUE TRASCIENDE</h3><p id="nextDetail">Lanzamiento del año</p></div></div>
+  <button class="next-action" id="goToNext">VER EN CALENDARIO <span>↗</span></button>
+</section>
+<section id="meses">
+<div class="section-head"><div><div class="kicker">01 / EXPLORAR EL AÑO</div><h2>ELIGE TU<br>COORDENADA.</h2></div><span class="year-stamp">2027 ↗</span></div>
+<div class="month-grid" id="monthGrid"></div>
+</section>
+<section class="paper-section" id="agenda">
+<div class="kicker">02 / AGENDA MENSUAL</div>
+<div class="month-title-row"><h2 id="monthTitle">ENERO</h2><div class="month-nav"><button class="round" id="prevMonth" aria-label="Mes anterior">←</button><button class="round" id="nextMonth" aria-label="Mes siguiente">→</button></div></div>
+<div class="calendar" id="calendar"></div><div class="calendar-legend"><span class="legend-item"><i class="legend-swatch event"></i> CON ACTIVIDADES</span><span class="legend-item"><i class="legend-swatch fasting"></i> AYUNO + ORACIÓN</span><span class="legend-item"><i class="legend-swatch none"></i> SIN ACTIVIDADES</span><span class="legend-item"><i class="legend-swatch selected"></i> DÍA SELECCIONADO</span></div>
+<div class="agenda-head"><h3 id="agendaTitle">AGENDA DEL MES</h3><span class="count" id="eventCount"></span></div>
+<div class="event-list" id="eventList"></div>
+</section>
+<footer class="footer"><strong>COORDE<br>NADAS 2027</strong><small>FE QUE TRASCIENDE · PV</small></footer>
+</main>
+<nav class="bottom-nav"><button class="active" data-target="inicio">INICIO</button><button data-target="meses">MESES</button><button data-target="agenda">AGENDA</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const months=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+const shortMonths=["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+const events={
+"2027-01-03":[["COORDENADAS 2027: FE QUE TRASCIENDE","Lanzamiento del año"],["Santa Cena",""]],
+"2027-01-11":[["21 días de ayuno","Del 11 al 31 de enero"]],
+"2027-01-17":[["21 días de ayuno: El Cielo en Casa",""]],
+"2027-01-30":[["Ministración a voluntarios",""],["Noche con el Espíritu Santo","6:00–8:30 PM"]],
+"2027-01-31":[["PV Kids: Presentación de niños y bebés",""]],
+"2027-02-07":[["Santa Cena",""]],"2027-02-09":[["NEXT","Virtual · 7:00–8:30 PM"]],
+"2027-03-07":[["Santa Cena",""]],"2027-03-28":[["Obra de teatro evangelístico",""]],
+"2027-04-04":[["Santa Cena",""]],"2027-04-06":[["NEXT","Virtual · 7:00–8:30 PM"],["Jóvenes Adultos (virtual)","7:00–8:30 PM"],["Jóvenes de +30 (virtual)","7:00–8:30 PM"]],
+"2027-04-11":[["Café de bienvenida",""]],"2027-04-24":[["Ministración a voluntarios",""],["Noche con el Espíritu Santo","6:00–8:30 PM"]],
+"2027-05-02":[["Santa Cena",""],["PV Kids: Día del Niño","Evangelístico"],["Serie: Principios","Durante mayo"]],
+"2027-05-04":[["Aniversario de Presencia Viva No. 5","Publicación para invitar a la celebración presencial del 23 de mayo"]],
+"2027-05-09":[["Día de las Madres",""],["Serie: Principios","Durante mayo"]],"2027-05-16":[["Serie: Principios","Durante mayo"]],
+"2027-05-23":[["Aniversario No. 5 de Presencia Viva","Celebración presencial"],["Serie: Principios","Durante mayo"]],
+"2027-05-30":[["PV Kids: Presentación de niños y bebés",""],["Serie: Principios","Durante mayo"]],
+"2027-06-06":[["Feria: Primero la Familia","Evangelístico"],["Santa Cena",""]],
+"2027-06-13":[["La Familia","Serie / actividades del mes"]],"2027-06-20":[["La Familia","Día del Padre · Serie / actividades del mes"]],
+"2027-06-26":[["Bautizos",""]],"2027-06-27":[["La Familia","Serie / actividades del mes"],["Café de bienvenida",""]],
+"2027-07-04":[["Santa Cena",""]],"2027-07-31":[["Ministración a voluntarios",""],["Noche con el Espíritu Santo","6:00–8:30 PM"]],
+"2027-08-01":[["Santa Cena",""]],"2027-09-05":[["Santa Cena",""]],"2027-09-18":[["Bautizos",""]],"2027-09-26":[["PV Kids: Presentación de niños y bebés",""]],
+"2027-10-03":[["Santa Cena",""]],"2027-10-10":[["Café de bienvenida",""]],"2027-10-30":[["Ministración a voluntarios",""],["Noche con el Espíritu Santo","6:00–8:30 PM"]],"2027-10-31":[["PV Kids: Light the Night","Evangelístico"]],
+"2027-11-07":[["Santa Cena",""]],"2027-11-28":[["Acción de Gracias","Todas las generaciones · 4:00–8:30 PM"]],
+"2027-12-05":[["Santa Cena",""],["Café de bienvenida",""]],"2027-12-11":[["Reunión de fin de año con voluntarios","Con la visión del año 2028"]],"2027-12-12":[["PV Kids: Presentación de niños y bebés",""]],"2027-12-18":[["Convivencia navideña","Todas las generaciones · 3:00–6:00 PM · Evangelístico"],["Noche con el Espíritu Santo","6:00–8:30 PM"]]
+};
+
+const add=(mmdd,name,detail="")=>{const k="2027-"+mmdd,l=events[k]||(events[k]=[]);if(!l.some(e=>e[0]===name))l.push([name,detail]);};
+"02-09 03-09 04-06 05-11 06-08 07-13 08-10 09-07 10-12 11-09 12-07".split(" ").forEach(d=>add(d,"NEXT","Virtual · 7:00–8:30 PM"));
+"04-06 06-08 10-12 12-07".split(" ").forEach(d=>{add(d,"Jóvenes Adultos (virtual)","7:00–8:30 PM");add(d,"Jóvenes de +30 (virtual)","7:00–8:30 PM");});
+"02-04 02-18 03-04 03-18 04-01 04-15 05-06 05-20 06-10 06-24 07-08 07-22 08-05 08-19 09-02 09-23 10-07 10-21 11-11 11-25 12-09".split(" ").forEach(d=>add(d,"Matrimonios comprometidos","Virtual · 7:00–8:00 PM"));
+"02-13 02-27 03-13 03-27 04-10 05-01 05-29 06-12 07-03 07-17 08-14 08-28 09-11 09-25 10-16 11-13 11-27".split(" ").forEach(d=>add(d,"Jóvenes Adultos + Grupo de Conexión +30","4:00–8:30 PM"));
+add("12-26","Mensaje de fin de año");
+// Recurrentes: todos los martes y miércoles de 2027
+const JUNTA="Junta ministerial de pastores";
+for(let t=new Date(2027,0,1);t.getFullYear()===2027;t.setDate(t.getDate()+1)){
+  const mmdd=String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  if(t.getDay()===2)add(mmdd,JUNTA,"10:00 AM · Actividad interna: planeación del siguiente mes");
+  if(t.getDay()===3)add(mmdd,"Oración virtual","Virtual · 7:00–8:00 PM");
+}
+const isFast=d=>d>="2027-01-11"&&d<="2027-01-31";
+const hasExtra=d=>(events[d]||[]).some(e=>e[0]!=="21 días de ayuno");
+let selectedMonth=0,selectedDate=null;
+const $=id=>document.getElementById(id);
+const grid=$("monthGrid"),cal=$("calendar"),list=$("eventList");
+const key=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+function allEvents(date){
+  const entries=[...(events[date]||[])];
+  if(isFast(date)&&!entries.some(e=>e[0].startsWith("21 días")))entries.unshift(["21 días de ayuno y oración","Aparta este día para buscar a Dios"]);
+  return entries;
+}
+function localToday(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function nextEvent(){const today=localToday();for(const date of Object.keys(events).sort()){const [y,m,d]=date.split("-").map(Number);const items=events[date].filter(e=>e[0]!==JUNTA);if(items.length&&new Date(y,m-1,d)>=today)return {date,items};}return null;}
+function renderNext(){const next=nextEvent();if(!next){$("nextDate").innerHTML="—<small>2027</small>";$("nextWeekday").textContent="";$("nextStatus").textContent="AGENDA COMPLETA";$("nextName").textContent="PRONTO COMPARTIREMOS NUEVAS COORDENADAS";$("nextDetail").textContent="No hay más actividades registradas.";$("goToNext").hidden=true;return;}
+const [y,m,d]=next.date.split("-").map(Number),today=localToday(),eventDay=new Date(y,m-1,d),isToday=eventDay.getTime()===today.getTime();
+$("nextDate").innerHTML=`${String(d).padStart(2,"0")}<small>${shortMonths[m-1]} · ${y}</small>`;const weekdays=["DOMINGO","LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];$("nextWeekday").textContent=weekdays[eventDay.getDay()];
+$("nextStatus").textContent=isToday?"ACTIVIDAD DE HOY":"PRÓXIMA FECHA · "+(Math.round((eventDay-today)/86400000)===1?"MAÑANA":`EN ${Math.round((eventDay-today)/86400000)} DÍAS`);
+$("nextName").textContent=next.items[0][0];
+const other=next.items.length>1?` + ${next.items.length-1} actividad(es) más`:"";
+$("nextDetail").textContent=(next.items[0][1]||"Consulta los detalles en la agenda.")+other;
+$("goToNext").onclick=()=>{selectedMonth=m-1;selectedDate=next.date;renderMonths();renderCalendar();document.getElementById("agenda").scrollIntoView({behavior:"smooth",block:"start"});};
+}
+function renderMonths(){grid.innerHTML=months.map((m,i)=>`<button type="button" class="month ${i===selectedMonth?'active':''}" data-month="${i}"><b>${m}<span class="dot"></span></b><small>${String(i+1).padStart(2,"0")} / 2027</small></button>`).join("");grid.querySelectorAll("[data-month]").forEach(b=>b.addEventListener("click",()=>selectMonth(Number(b.dataset.month))));}
+function selectMonth(m,scroll=true){selectedMonth=(m+12)%12;selectedDate=null;renderMonths();renderCalendar();if(scroll)$("agenda").scrollIntoView({behavior:"smooth",block:"start"});}
+function renderCalendar(){const year=2027,first=new Date(year,selectedMonth,1).getDay(),days=new Date(year,selectedMonth+1,0).getDate(),now=localToday(),todayKey=key(now.getFullYear(),now.getMonth(),now.getDate());$("monthTitle").textContent=months[selectedMonth];cal.innerHTML=["D","L","M","M","J","V","S"].map(x=>`<div class="weekday">${x}</div>`).join("")+'<div class="day empty"></div>'.repeat(first);
+for(let d=1;d<=days;d++){const date=key(year,selectedMonth,d),n=allEvents(date).length,fast=isFast(date);
+const cls=[fast?"is-fasting":n?"has-event":"",fast&&hasExtra(date)?"has-extra":"",selectedDate===date?"selected":"",date===todayKey?"today":""].join(" ");
+cal.insertAdjacentHTML("beforeend",`<button type="button" class="day ${cls}" data-date="${date}" aria-pressed="${selectedDate===date}" aria-label="${d} de ${months[selectedMonth].toLowerCase()}${fast?", ayuno y oración":""}, ${n} ${n===1?"actividad":"actividades"}">${d}</button>`);}
+cal.querySelectorAll("[data-date]").forEach(b=>b.addEventListener("click",()=>{selectedDate=selectedDate===b.dataset.date?null:b.dataset.date;renderCalendar();}));renderEvents();}
+function renderEvents(){const days=new Date(2027,selectedMonth+1,0).getDate();let dates=selectedDate?[selectedDate]:Array.from({length:days},(_,i)=>key(2027,selectedMonth,i+1));
+const groups=dates.map(date=>({date,items:allEvents(date)})).filter(g=>g.items.length),total=groups.reduce((a,g)=>a+g.items.length,0);
+$("agendaTitle").textContent=selectedDate?`${Number(selectedDate.slice(-2))} DE ${months[selectedMonth]}`:"AGENDA DEL MES";
+$("eventCount").textContent=`${total} ${total===1?"ACTIVIDAD":"ACTIVIDADES"}`;
+list.innerHTML=groups.length?groups.map(({date,items})=>{const [y,m,d]=date.split("-").map(Number);return `<article class="event${isFast(date)?" fasting":""}"><div class="event-date">${String(d).padStart(2,"0")}<small>${["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"][new Date(y,m-1,d).getDay()]}</small></div><ul>${items.map(e=>`<li><h4>${e[0]}</h4>${e[1]?`<p>${e[1]}</p>`:""}</li>`).join("")}</ul></article>`;}).join(""):`<div class="empty-state">No hay actividades registradas para esta fecha.</div>`;}
+$("prevMonth").onclick=(event)=>{event.preventDefault();selectMonth(selectedMonth-1,false);};
+$("nextMonth").onclick=(event)=>{event.preventDefault();selectMonth(selectedMonth+1,false);};
+// También permite cambiar de mes deslizando el calendario en móvil.
+let calendarTouchX=null;
+cal.addEventListener("touchstart",event=>{calendarTouchX=event.changedTouches[0].clientX;},{passive:true});
+cal.addEventListener("touchend",event=>{
+  if(calendarTouchX===null)return;
+  const delta=event.changedTouches[0].clientX-calendarTouchX;
+  if(Math.abs(delta)>55)selectMonth(selectedMonth+(delta<0?1:-1),false);
+  calendarTouchX=null;
+},{passive:true});
+document.querySelectorAll(".bottom-nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.target).scrollIntoView({behavior:"smooth",block:"start"});}));
+function closeOpening(){$("opening").classList.add("dismissed");setTimeout(()=>$ ("opening").style.display="none",750);}
+$("enterCalendar").addEventListener("click",closeOpening);
+const now=new Date();selectedMonth=now.getFullYear()===2027?now.getMonth():0;renderMonths();renderCalendar();renderNext();
+// The opening animation also advances automatically; the button remains available to skip it.
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setTimeout(closeOpening,3600);}else{closeOpening();}
+</script>
+</body></html>
